@@ -1471,7 +1471,7 @@
                 await log("listener dead - rebuilding on port " + PORT);
             }
         }
-        await log("MineHax 1.0 by teseting. Thanks to Gezine");
+        await log("BedROP 1.0 by teseting. Thanks to Gezine");
         remote_js_loader();        
         
     } catch (e) {                
