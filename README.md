@@ -31,6 +31,10 @@ Note 2: If pressing play with the resource pack activated does not launch you in
 
 Note 3: When a payload js is received, it will delete the resource pack lock allowing the payload runner resource pack to launch again. The resource pack lock disables the resource pack after a restart so if you need to launch the regular game again open the payload runner and relaunch the game.
 
+## Video
+
+https://github.com/user-attachments/assets/cfbd3c8a-2637-47eb-bcde-9185b685bb88
+
 ## Credits
 
 Thanks to:
