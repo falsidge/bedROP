@@ -1314,6 +1314,8 @@
             let fileNum = 0;
             mkdir("user0:/games/com.mojang/resource_packs/payload");
             mkdir("user0:/games/com.mojang/resource_packs/payload/hbui");
+            mkdir("user0:/games/com.mojang/resource_packs/payload/textures");
+            mkdir("user0:/games/com.mojang/resource_packs/payload/textures/ui");
             fclose(fopen("user0:/games/com.mojang/resource_packs/payload/content.zipe", "wb"));
             for (const [file, base64contents] of Object.entries(contentsManifest)) {
                 await log('Installing file: ' + file + ' (' + (fileNum + 1) + '/' + Object.keys(contentsManifest).length + ')');
@@ -1334,20 +1336,29 @@
                 fileNum++;
                 fileFinished = true;
             }
+            const f = fopen("user0:/minecraftpe/global_resource_packs.json", "wb");
+
+            if (!f) {
+                throw new Error('Failed to open global_resource_packs.json');
+            }
+            const globalResourcePackObj = [{"pack_id" : "555251d1-365e-45ea-a334-ec71dd3d0f0c","version" : [ 0, 0, 1 ]}]
+            const globalResourcePackStr = JSON.stringify(globalResourcePackObj)
+            fwrite(alloc_string(globalResourcePackStr), 1, globalResourcePackStr.length, f);
+            fclose(f);
             commitSaveData("user0");
             await log('All files installed successfully.');
             await log('Installation complete.');
         }
     
-        await log("BedROP 1.1 by teseting. Thanks to Gezine");
+        await log("BedROP 1.1 by teseting. Thanks to Gezine for the original exploit and safenut for the custom panorama & in game UI");
  
-        await log("Installing Payload...");
+        await log("Installing Payload Runner...");
 
         while (window.encoded_payloads === undefined) {
             await new Promise(resolve => setTimeout(resolve, 100));
         }
         await install_payload(window.encoded_payloads)
-        while (true) {
+        while (true) { // prevents stable_array from going out of scope and being garbage collected
             await new Promise(resolve => setTimeout(resolve, 100));
         }
     } catch (e) {                
