@@ -1249,6 +1249,7 @@
         const F_Send       = sdk_base + 0x159810n;  // nn::socket::Send(int, const void*, size_t, int)
         const F_SockClose  = sdk_base + 0x1599d0n;  // nn::socket::Close(int)
         const F_delete     = sdk_base + 0x094c00n;
+        const F_commitSaveData = sdk_base + 0xab580n;
 
         const AF_INET = 2;
         const SOCK_STREAM = 1;
@@ -1299,6 +1300,12 @@
             const buf = alloc_string(path);
             const ret = BigInt.asIntN(32, call_rop(F_delete, buf));
             free(buf);
+            return ret;
+        }
+        function commitSaveData(mount) {
+            const mount_addr = alloc_string(mount);
+            const ret = call_rop(F_commitSaveData, mount_addr);
+            free(mount_addr);
             return ret;
         }
 
@@ -1477,6 +1484,7 @@
                         _log_socket_fd = client_fd;
 
                         delete_file("user0:/minecraftpe/resource_init_lock")
+                        commitSaveData("user0");
                         await log("Executing payload...");
                         try {
                             try {
